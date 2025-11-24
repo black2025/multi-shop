@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+{% load render_partial %}
+
+
+
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}{% endblock %}</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href={% static 'img/favicon.ico' %} rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href={% static "lib/animate/animate.min.css" %} rel="stylesheet">
+    <link href={% static "lib/owlcarousel/assets/owl.carousel.min.css" %} rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href={% static "css/style.css" %} rel="stylesheet">
+</head>
+<body>
+<div class="dropdown-menu position-absolute rounded-0 border-0 m-0">
+    {% for sub_c in parent_category.children.all %}
+        {% if sub_c.children.all %}
+            <div class="dropdown-item nav-item dropright">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                    {{ sub_c.category }} <i class="fa fa-angle-right float-right mt-1"></i>
+                </a>
+                <div class="dropdown-menu">
+                    {% include 'include/sub_category.html' with parent_category=sub_c %}
+                </div>
+            </div>
+
+        {% else %}
+            <a href="#" class="dropdown-item">{{ sub_c.category }}</a>
+
+        {% endif %}
+    {% endfor %}
+</div>
+</body>
+</html>

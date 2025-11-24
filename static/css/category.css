@@ -1,0 +1,20 @@
+/* Custom CSS for Multi-Level Dropdown Stability */
+.nav-item.dropright .dropdown-menu {
+    /* Ensures the menu is positioned relative to its parent nav-item/dropdown */
+    top: 0;
+    left: 100%;
+    /* Forces the menu to open right beside the parent */
+    margin-top: 0;
+    margin-left: 0;
+}
+/* Ensure the parent link's hover area covers the sub-menu's opening gap */
+.nav-item.dropright:hover > .dropdown-menu {
+    /* Forces the menu to stay open on hover */
+    display: block;
+}
+/* For pure hover-based functionality without relying on data-toggle="dropdown" inside the submenu */
+.dropdown-menu .dropdown-item.dropright:hover > .dropdown-menu {
+    display: block;
+    /* Optional: Ensure z-index is high enough to be on top */
+    z-index: 999;
+}
